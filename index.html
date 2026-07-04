@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farmse</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<title>Farmse</title>
+</head>
+
+<body>
+<div id="splash-screen">
+  <div class="splash-logo">🌱 Farmse</div>
+  <p>Fresh From Farm To Home</p>
+</div>
+<header class="header">
+  <div class="logo" onclick="goHome()">
+    <div class="logo-main">
+      <span class="logo-icon">🌱</span>
+      <span class="logo-text">Farmse</span>
+    </div>
+    <p class="logo-tagline">Fresh From Farm To Home</p>
+  </div>
+  <nav class="main-nav"></nav>
+
+<div class="header-actions">
+  <button id="track-btn" onclick="navigate('track')">Track Order</button>
+
+  <div id="user-area">
+    <button onclick="navigate('login')">Login</button>
+    <button onclick="navigate('register')">Register</button>
+  </div>
+
+      <button id="cart-icon" class="cart-icon-btn">
+      🛒
+      <span id="cart-count-header">0</span>
+    </button>
+  </div>
+</header>
+
+<nav class="bottom-nav" id="bottom-nav"></nav>
+
+  <!-- HERO -->
+  <section class="hero hero-split">
+  <div class="hero-content">
+    <span class="hero-badge">Fresh daily delivery</span>
+
+    <h2>Farm fresh products delivered to your home</h2>
+
+    <p>
+      Shop dairy, honey, meat, and vegetables with simple checkout,
+      live order tracking, and secure order management.
+    </p>
+
+    <div class="hero-actions">
+      <button onclick="scrollToProducts()" class="hero-primary">
+        Start Shopping
+      </button>
+
+      </div>
+  </div>
+
+  <div class="hero-image-box">
+    <img src="images/farm-image.jpg" alt="Fresh farm products">
+  </div>
+</section>
+  <!-- MAIN SPA CONTAINER -->
+  <main id="app"></main>
+
+  <!-- CART DRAWER -->
+  <div id="cart-overlay"></div>
+
+  <aside id="cart-drawer" aria-label="Shopping cart">
+    <div class="cart-drawer-header">
+      <h2>🛒 Your Cart</h2>
+      <button id="close-cart" aria-label="Close cart">✖</button>
+    </div>
+
+    <hr>
+
+    <div id="cart"></div>
+
+    <p class="cart-total">
+      <strong>Total: SR <span id="total">0.00</span></strong>
+    </p>
+
+    <div class="cart-actions">
+      <button id="checkout-btn">Checkout</button>
+      <button id="clear-cart-btn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="delivery-payment" class="modal-overlay">
+    <div class="modal-card checkout-card">
+      <button
+        type="button"
+        class="modal-close"
+        onclick="document.getElementById('delivery-payment').style.display='none'"
+      >
+        ✖
+      </button>
+
+      <h2>🚚 Delivery & Payment</h2>
+      <p class="modal-subtitle">Enter your delivery details to place your order.</p>
+
+      <form id="checkout-form">
+        <div id="checkout-message"></div>
+        <label>
+          Name
+          <input
+            type="text"
+             id="name"
+            minlength="3"
+            maxlength="50"
+            required
+            >
+        </label>
+
+        <label>
+          Address
+          <textarea id="address" required></textarea>
+        </label>
+
+        <label>
+          City
+          <input type="text" id="city" required>
+        </label>
+
+        <label>
+          Phone
+          <input type="tel" id="phone" required>
+        </label>
+
+        <label>
+          Delivery Method
+          <select id="delivery-method">
+            <option value="home">Home Delivery</option>
+            <option value="pickup">Pickup</option>
+          </select>
+        </label>
+
+        <label>
+          Payment Method
+          <select id="payment-method">
+            <option value="cod">Cash on Delivery</option>
+            <option value="card">Card (Mock)</option>
+          </select>
+        </label>
+
+        <button type="submit" class="primary-btn">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div id="order-modal" class="modal-overlay">
+    <div class="modal-card success-card">
+      <div class="success-icon">🎉</div>
+      <h3>Order Placed</h3>
+      <p id="order-id-text"></p>
+      <button onclick="document.getElementById('order-modal').style.display='none'">
+        Close
+      </button>
+    </div>
+  </div>
+<footer class="footer">
+  <div class="footer-content">
+
+    <div class="footer-brand">
+      <h3>🌱 Farmse</h3>
+      <p>Fresh From Farm To Home</p>
+    </div>
+
+     <div class="footer-tech">
+      <p>Built with HTML, CSS, JavaScript, Firebase & Node.js</p>
+      <p>© 2026 Farmse. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+  <!-- JS -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
